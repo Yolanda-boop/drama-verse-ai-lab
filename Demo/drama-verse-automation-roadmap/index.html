@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drama Verse · 自动化建设路线与第一版流程</title>
+<style>
+:root{--ink:#202d32;--muted:#596970;--line:#d9e1e3;--paper:#fff;--bg:#f6f8f8;--green:#146652;--green-bg:#edf7f1;--blue:#225e9b;--blue-bg:#edf4fc;--amber:#865c14;--amber-bg:#fcf6e8;--gray-bg:#f1f4f5;--radius:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #559ba5;outline-offset:4px}p,h1,h2,h3,h4{margin:0}p{color:var(--muted)}.wrap{max-width:1240px;padding:0 36px;margin:auto}.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}.bar-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:18px;font-weight:700;white-space:nowrap}.brand span{color:var(--green)}nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}header{padding:46px 0 30px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;color:var(--green);font-weight:700;margin-bottom:8px}h1{font-size:30px;line-height:1.4;font-weight:700}header p{max-width:870px;margin-top:12px;font-size:15px}.header-foot{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}.objective{display:flex;align-items:center;gap:10px;color:var(--ink)}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}section{padding:36px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px}.section-title{display:flex;align-items:center;gap:12px}h2{font-size:22px;line-height:1.4}.section-no{font-size:12px;font-weight:700;color:var(--muted);padding-top:3px}.section-head p{font-size:13px;margin-top:8px;max-width:830px}.key{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.swatch{width:12px;height:12px;border-radius:2px;border:1px solid var(--line)}.swatch.new{background:var(--green-bg);border-color:var(--green)}.swatch.changed{background:var(--blue-bg);border-color:var(--blue)}.swatch.old{background:var(--gray-bg)}.swatch.plan{background:var(--amber-bg);border-color:var(--amber)}.legend{display:flex;flex-wrap:wrap;gap:15px}.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.phase{position:relative;border-top:3px solid #b7c3c7;padding:16px 0 0}.phase:first-child{border-color:var(--green)}.phase:not(:last-child):after{content:'→';position:absolute;right:-18px;top:-17px;color:#8b9b9f;background:white;font-size:19px}.phase-label{font-size:12px;color:var(--muted);font-weight:600}.phase:first-child .phase-label{color:var(--green)}.phase h3{font-size:17px;line-height:1.5;margin:6px 0 14px}.phase-line{padding:9px 0;border-top:1px solid #edf0f1;font-size:13px;line-height:1.6}.phase-line b{display:block;font-weight:600;margin-bottom:3px}.phase-line span{color:var(--muted)}.phase-exit{font-size:12px;color:var(--muted);margin-top:12px}.phase-exit strong{color:var(--ink);font-weight:600}.roadmap-note{padding-top:20px;font-size:12px;color:var(--muted)}.flow-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;margin:0 0 20px}.mode-control{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.segmented{display:inline-flex;border:1px solid #c8d3d7;border-radius:var(--radius);padding:3px;gap:2px}.segmented button{padding:6px 12px;border:0;background:transparent;border-radius:3px;font-size:12px;color:var(--muted);min-height:32px}.segmented button[aria-pressed=true]{background:var(--ink);color:white}.compare{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.3fr);column-gap:32px}.lane-heading{padding:0 0 18px;border-bottom:2px solid var(--line)}.lane-heading h3{font-size:17px}.lane-heading p{font-size:12px;margin-top:4px}.lane-heading.target{border-color:var(--green)}.stage-label{font-size:12px;color:var(--muted);padding:24px 8px 20px 0;border-bottom:1px solid var(--line)}.stage-label b{display:block;color:var(--ink);font-size:14px;font-weight:600}.cell{padding:21px 0 23px;position:relative;border-bottom:1px solid var(--line);min-width:0}.cell:not(.last):after{content:'↓';position:absolute;bottom:-13px;left:calc(50% - 10px);background:#fff;color:#9aabad;font-size:19px;line-height:24px;width:20px;text-align:center;z-index:1}.steps{display:flex;flex-direction:column;gap:10px}.node{padding:11px 14px;background:var(--gray-bg);border:1px solid #dfe5e7;border-radius:var(--radius);min-width:0;position:relative}.node.new{background:var(--green-bg);border-color:#b2d6c6;border-left:3px solid var(--green)}.node.changed{background:var(--blue-bg);border-color:#bbd0e7;border-left:3px solid var(--blue)}.node.plan{background:var(--amber-bg);border-color:#e7d7b7;border-left:3px solid var(--amber)}.node-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:14px;line-height:1.5;font-weight:600}.node small{display:block;font-size:12px;line-height:1.65;color:var(--muted);margin-top:4px}.status{font-size:10px;line-height:19px;font-weight:600;white-space:nowrap;color:var(--muted);flex:none}.new .status{color:var(--green)}.changed .status{color:var(--blue)}.plan .status{color:var(--amber)}.node.faint{background:#fff;border-style:dashed}.under-note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:9px}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.source{padding:9px 8px;background:var(--green-bg);border:1px solid #b2d6c6;border-radius:4px;text-align:center;font-size:12px;line-height:1.55;font-weight:600}.source small{display:block;font-size:11px;font-weight:400;color:var(--muted)}.down{height:22px;text-align:center;color:#8d9d9e;line-height:22px}.inline-arrow{display:inline-block;color:#8d9d9e;margin:0 7px}.human-label{font-size:11px;color:var(--muted);border-top:1px solid #dbe2e3;padding-top:7px;margin-top:8px}.existing-help{margin-top:12px;font-size:12px;color:var(--muted)}.agent-insert{margin-top:10px;padding-left:16px;border-left:2px solid #b2d6c6}.branch-label{font-size:12px;font-weight:600;color:var(--green);margin:0 0 8px}.branch-options{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}.branch-option>span{font-size:11px;color:var(--muted);display:block;margin:0 0 5px}.branch-option .node{height:calc(100% - 24px)}.merge-label{text-align:center;font-size:12px;color:var(--muted);padding-top:10px}.diagram-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}.diagram-note{font-size:12px;line-height:1.75;border-left:2px solid var(--line);padding-left:12px;color:var(--muted)}.diagram-note b{display:block;color:var(--ink);margin-bottom:3px;font-size:13px}.subsection{margin-top:30px}.subsection h3{font-size:16px;margin-bottom:16px}.agent-components{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.agent-components h4{font-size:13px;margin-bottom:6px}.agent-components p{font-size:12px}.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:24px 0 15px}.loop-step{position:relative;padding:13px 10px;background:var(--green-bg);border-radius:4px;font-size:13px;text-align:center}.loop-step:not(:last-child):after{content:'→';position:absolute;right:-15px;color:#7b9690;top:12px}.loop-step small{display:block;font-size:11px;color:var(--muted);margin-top:4px}.decision-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.decision{font-size:12px;border-top:2px solid #b4d1c4;padding-top:12px}.decision h4{font-size:13px;margin-bottom:6px}.decision p{font-size:12px}.decision:nth-child(2){border-color:#a6bfd9}.decision:nth-child(3){border-color:#d9c9a5}.sample-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}.sample{padding-top:12px;border-top:1px solid var(--line)}.sample h4{font-size:13px;margin-bottom:5px}.sample p{font-size:12px}.muted-caption{font-size:12px;color:var(--muted);margin-top:14px}.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.work{border-top:3px solid var(--green);padding-top:14px}.work h3{font-size:16px;margin:6px 0}.work p{font-size:13px}.work .work-id{font-size:12px;color:var(--green);font-weight:700}.work .delivery{font-size:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted)}.scheme-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.scheme{border-top:3px solid #c5a56b;padding-top:12px}.scheme h3{font-size:15px;margin-bottom:6px}.scheme p{font-size:12px}.scope-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:20px}.scope-table th,.scope-table td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}.scope-table th{font-size:12px;color:var(--muted);font-weight:600;background:var(--bg)}.scope-table th:first-child{width:22%}.scope-table th:nth-child(2){width:39%}.scope-table td:first-child{font-weight:600}.agreement{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.agreement h3{font-size:15px;margin-bottom:10px}.agreement ul{padding-left:19px;margin:0;color:var(--muted);font-size:13px}.agreement li{padding:3px 0}details{margin-top:20px;font-size:12px}summary{cursor:pointer;color:var(--muted);min-height:34px;display:list-item}details ul{color:var(--muted);padding-left:20px}details code{font-size:11px;overflow-wrap:anywhere}footer{padding:24px 0 30px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.footer-links a{color:var(--blue)}.mobile-head{display:none}
+@media(max-width:1000px){.wrap{padding:0 24px}.compare{grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:20px}.source-grid{grid-template-columns:1fr}.source{padding:6px;text-align:left}.source small{display:inline;margin-left:5px}.roadmap{gap:18px}.phase h3{font-size:15px}.agent-components{grid-template-columns:repeat(3,minmax(0,1fr))}.branch-options{grid-template-columns:1fr}.branch-option .node{height:auto}}
+@media(max-width:700px){.wrap{padding:0 18px}.bar-inner{min-height:60px;gap:12px;flex-wrap:wrap;padding-top:11px;padding-bottom:11px}.brand{font-size:16px}nav{gap:16px;font-size:12px}header{padding-top:28px}h1{font-size:25px}.header-foot{align-items:flex-start;flex-direction:column}.section-head{flex-direction:column;gap:12px}h2{font-size:20px}.roadmap{grid-template-columns:1fr 1fr;gap:24px 20px}.phase:after{display:none}.phase h3{font-size:16px}.compare{grid-template-columns:1fr 1fr;gap:0 12px}.compare>.spacer{display:none}.compare>.stage-label{grid-column:1/-1;border:0;padding:22px 0 6px;display:flex;align-items:center;gap:8px}.stage-label b{font-size:13px}.stage-label span{font-size:11px}.lane-heading h3{font-size:15px}.lane-heading p{font-size:11px}.cell{padding-top:8px;padding-bottom:20px}.node{padding:10px}.node-title{font-size:12px;flex-direction:column;gap:1px}.node small{font-size:11px}.status{font-size:10px}.source small{display:block;margin:2px 0 0;font-size:10px}.source{font-size:11px}.under-note,.human-label,.merge-label,.branch-label,.existing-help{font-size:11px}.agent-insert{padding-left:8px}.branch-options{gap:8px}.branch-option>span{font-size:10px}.legend{gap:10px}.key{font-size:11px}.flow-tools{align-items:flex-start}.mode-control{flex-wrap:wrap;gap:7px}.diagram-notes{grid-template-columns:1fr;gap:16px}.agent-components{grid-template-columns:1fr 1fr}.loop{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.loop-step{font-size:12px}.loop-step:nth-child(3):after{display:none}.loop-step:after{right:-13px!important}.decision-rows,.sample-strip,.work-grid,.scheme-row{grid-template-columns:1fr}.decision-rows{gap:16px}.work-grid{gap:25px}.scope-table th,.scope-table td{padding:10px 7px;font-size:11px}.scope-table th:first-child{width:25%}.scope-table th:nth-child(2){width:38%}.scope-table td{overflow-wrap:anywhere}.scope-table code{font-size:10px}.header-foot time{font-size:11px}section{padding:28px 0}}
+@media print{.topbar{position:static}nav,.flow-tools .mode-control{display:none}.wrap{max-width:none;padding:0 14px}body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}header{padding:16px 0}section{padding:22px 0}.phase,.node,.work,.scheme,.sample,.decision{break-inside:avoid}h2,h3{break-after:avoid}.compare{grid-template-columns:70px 1fr 1.3fr;column-gap:18px}.lane-heading{break-after:avoid}a{text-decoration:none}.scope-table{font-size:11px}footer{padding:15px 0}.agent-components{gap:12px}}
+@media screen {
+  body { font-size: 17px; }
+  .wrap { max-width: 1440px; }
+  .brand { font-size: 22px; }
+  nav { font-size: 15px; flex-wrap: wrap; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 27px; }
+  header p { font-size: 18px; max-width: 1040px; }
+  .section-head p { font-size: 16px; max-width: 1040px; }
+  .eyebrow, .header-foot, .section-no, .key,
+  .phase-label, .phase-exit, .roadmap-note,
+  .mode-control, .segmented button, .lane-heading p,
+  .stage-label, .under-note, .human-label, .existing-help,
+  .branch-label, .branch-option > span, .merge-label,
+  .diagram-note, .agent-components p, .decision, .decision p,
+  .sample p, .muted-caption, .work .work-id, .work .delivery,
+  .scheme p, .scope-table th, details, footer { font-size: 15px; }
+  .phase h3, .lane-heading h3 { font-size: 20px; }
+  .phase-line, .work p, .scope-table, .agreement ul { font-size: 16px; }
+  .stage-label b, .node-title, .subsection h3,
+  .scheme h3, .agreement h3 { font-size: 18px; }
+  .node-title { flex-wrap: wrap; gap: 4px 10px; }
+  .node { padding: 15px 17px; }
+  .node small { font-size: 15px; margin-top: 6px; }
+  .status { font-size: 13px; line-height: 23px; }
+  .source { font-size: 15px; padding: 12px 8px; }
+  .source small, .loop-step small, details code { font-size: 14px; }
+  .branch-option .node { height: auto; }
+  .diagram-note b, .agent-components h4,
+  .decision h4, .sample h4, .loop-step { font-size: 16px; }
+  .work h3 { font-size: 19px; }
+  .compare { grid-template-columns: 118px minmax(0, 1fr) minmax(0, 1.3fr); }
+  .phase-line { padding: 12px 0; }
+  .agent-components { gap: 22px; padding: 22px 0; }
+  .loop-step { padding: 16px 12px; }
+  .loop-step:not(:last-child)::after { top: 16px; }
+}
+@media screen and (max-width: 1000px) {
+  .compare { grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.3fr); }
+  .source { padding: 9px 10px; }
+}
+@media screen and (max-width: 700px) {
+  .brand { font-size: 20px; }
+  nav { gap: 10px 14px; font-size: 14px; }
+  h1 { font-size: 29px; }
+  h2 { font-size: 24px; }
+  header p { font-size: 17px; }
+  .header-foot time, .key, .stage-label span,
+  .status, .source small, .branch-option > span,
+  .loop-step small, .scope-table code { font-size: 13px; }
+  .phase h3, .lane-heading h3 { font-size: 18px; }
+  .stage-label b, .node-title { font-size: 16px; }
+  .compare { grid-template-columns: 1fr 1fr; }
+  .compare > .stage-label { flex-wrap: wrap; }
+  .node { padding: 12px 10px; }
+  .node small, .source, .lane-heading p,
+  .under-note, .human-label, .merge-label,
+  .branch-label, .existing-help { font-size: 14px; }
+  .source small { margin-left: 0; }
+  .scope-table th, .scope-table td { font-size: 14px; }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#flow .wrap { max-width: 1800px; }
+.compare { grid-template-columns: 94px minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.12fr); column-gap: 22px; }
+.lane-heading.terminal { border-color: #667c85; }
+.swatch.future { background: #f5f7f8; border: 1px dashed #667c85; }
+.node.future { background: #f5f7f8; border: 1px dashed #93a4ab; border-left: 3px solid #667c85; }
+.node.future .status { color: #50656f; }
+.node.skipped { background: transparent; border-style: dashed; }
+.path-summary { margin: 0 0 24px; padding: 12px 0 12px 16px; border-left: 3px solid var(--blue); font-size: 16px; color: var(--ink); }
+.plan-note { color: var(--amber); }
+.compare .source-grid, .compare .branch-options { grid-template-columns: 1fr; }
+.compare .source { text-align: left; }
+.compare .source small { display: inline; margin-left: 8px; }
+.compare .branch-option .node { height: auto; }
+.terminal-settings { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.terminal-settings h3 { font-size: 20px; margin-bottom: 10px; }
+.terminal-settings > p { font-size: 15px; }
+.control-dimensions { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; margin-top: 20px; }
+.control-dimensions > div { border-top: 2px solid #93a4ab; padding-top: 12px; }
+.control-dimensions h4 { font-size: 16px; margin-bottom: 5px; }
+.control-dimensions p { font-size: 15px; }
+@media screen and (max-width:1100px) {
+  .compare { grid-template-columns: 1fr; }
+  .compare > .spacer, .compare > .lane-heading { display: none; }
+  .compare > .stage-label { grid-column: 1; display: flex; flex-wrap: wrap; gap: 10px; padding: 24px 0 10px; border: 0; }
+  .compare > .cell { padding: 12px 0 20px; }
+  .compare > .cell::before { content: attr(data-lane); display: block; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+  .compare > .cell::after { display: none; }
+  .compare .source-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .compare .source small { display: block; margin-left: 0; }
+  .compare .branch-options { grid-template-columns: 1fr 1fr; }
+  .control-dimensions { grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width:700px) {
+  .compare .branch-options, .compare .source-grid { grid-template-columns: 1fr; }
+  .compare .source small { display: inline; margin-left: 8px; }
+  .path-summary { font-size: 15px; }
+  .terminal-settings h3 { font-size: 18px; }
+}
+@media print {
+  .compare { grid-template-columns: 58px repeat(3,minmax(0,1fr)); column-gap: 12px; }
+  .compare .node-title { font-size: 13px; flex-wrap: wrap; }
+  .compare .node small, .compare .under-note, .compare .status { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap bar-inner"><a class="brand" href="#top">Drama <span>Verse</span></a><nav aria-label="章节导航"><a href="#roadmap">建设路线</a><a href="#flow">流程对照</a><a href="#agent">配音 Agent</a><a href="#scope">第一版范围</a></nav></div></div>
+<header id="top"><div class="wrap"><div class="eyebrow">短剧译配自动化</div><h1>建设路线与第一版生产流程</h1><p>以现有译配能力为基础，接通选剧需求、全集任务、生产步骤和社媒视频回传；配音 Agent 从限定场景试点开始，逐步扩展至全流程。</p><div class="header-foot"><div class="objective"><span class="dot"></span><span>最终目标：符合业务质量要求的无人值守生产与自动交付</span></div><time datetime="2026-11-26">2026.11.26 · 对应建设路线 v1.4</time></div></div></header>
+<main>
+<section id="roadmap"><div class="wrap"><div class="section-head"><div><div class="section-title"><span class="section-no">01</span><h2>整体建设路线</h2></div><p>沿生产流转、Agent 能力、自动交付三条主线推进。后续阶段以样本验证和业务质量结果决定开放范围。</p></div></div>
+<div class="roadmap">
+<article class="phase"><div class="phase-label">第一阶段 · 本次第一版</div><h3>接通确定流程<br>试跑配音 Agent</h3><div class="phase-line"><b>生产流转</b><span>DB、GS、社媒三路接入；全集创建；按配置接续自动步骤与人工 PE。</span></div><div class="phase-line"><b>Agent 能力</b><span>落地配音限定场景试点；原字幕与翻译先交付方案。</span></div><div class="phase-line"><b>自动交付</b><span>合成成功及基础校验通过后，自动回传社媒分销平台。</span></div><div class="phase-exit"><strong>完成依据</strong> · 主流程可运行、试点可复检、回传结果可核对。</div></article>
+<article class="phase"><div class="phase-label">第二阶段</div><h3>实现字幕与翻译审校<br>扩大配音应用</h3><div class="phase-line"><b>生产流转</b><span>在已验证场景中减少人工等待，完善修复后的自动接续。</span></div><div class="phase-line"><b>Agent 能力</b><span>实现原字幕、翻译 QC 与自动修复；扩大配音处理路线。</span></div><div class="phase-line"><b>自动交付</b><span>延续社媒视频回传，扩大已验证业务范围。</span></div><div class="phase-exit"><strong>完成依据</strong> · 各场景质量、误判、修复效果和成本可验证。</div></article>
+<article class="phase"><div class="phase-label">第三阶段</div><h3>补齐成品自动审校<br>扩展交付产物</h3><div class="phase-line"><b>生产流转</b><span>处理跨集一致性与上游返工，扩大多阶段连续自动生产。</span></div><div class="phase-line"><b>Agent 能力</b><span>实现合成成品内容检查与修复，关联受影响的上游产物。</span></div><div class="phase-line"><b>自动交付</b><span>扩展内容中台回传及目标所需的译配产物。</span></div><div class="phase-exit"><strong>完成依据</strong> · 成品质量、版本与各目标接收结果可核验。</div></article>
+<article class="phase"><div class="phase-label">第四阶段</div><h3>开放端到端自动放行<br>推进规模化运行</h3><div class="phase-line"><b>生产流转</b><span>在约定业务、语言和规格范围，实现无人值守生产。</span></div><div class="phase-line"><b>Agent 能力</b><span>持续评估与优化处理路线，明确自动处理和异常接管边界。</span></div><div class="phase-line"><b>自动交付</b><span>完善多目标交付、资源调度、成本控制与持续质量评估。</span></div><div class="phase-exit"><strong>完成依据</strong> · 无人值守交付、质量、周期与成本达到业务目标。</div></article>
+</div><p class="roadmap-note">第一版交付可运行流程与配音试点；全流程 Agent 自动审校、自动修复和无人值守放行，分后续阶段实现。</p></div></section>
+
+<section id="flow"><div class="wrap"><div class="section-head"><div><div class="section-title"><span class="section-no">02</span><h2>现有、第一版与期望终版生产流程</h2></div><p>切换路径后，三列流程同步变化。终版智能路径的原字幕质量、配音前置与配音生成按自动处理展示；原字幕生产在所有路径均自动触发。</p></div></div>
+<div class="flow-tools"><div class="legend" aria-label="改造标记"><span class="key"><i class="swatch old"></i>现有能力复用</span><span class="key"><i class="swatch new"></i>第一版新增</span><span class="key"><i class="swatch changed"></i>第一版调整／接续</span><span class="key"><i class="swatch plan"></i>本期仅出方案</span><span class="key"><i class="swatch future"></i>终版目标</span></div><div class="mode-control"><span>生产路径</span><div class="segmented" aria-label="切换生产路径"><button type="button" data-mode="aipe" aria-pressed="true">AIPE</button><button type="button" data-mode="subtitle" aria-pressed="false">智能速翻</button><button type="button" data-mode="smart" aria-pressed="false">智能速配</button></div></div></div>
+<p class="path-summary" id="mode-description" aria-live="polite"></p>
+<div class="compare" id="flow-comparison" aria-label="现有、第一版与期望终版生产流程对照图"></div>
+<noscript><p>请启用浏览器 JavaScript 以查看三条生产路径的流程对照。</p></noscript>
+<div class="diagram-notes"><div class="diagram-note"><b>自动创建与自动发起分开表达</b>原字幕生产统一自动触发，原文 PE 是独立节点。第一版 AIPE 保留人工发起翻译／配音；历史资产满足条件时可自动创建翻译任务。</div><div class="diagram-note"><b>第一版交付按业务分流</b>社媒智能速翻／速配回传合成视频与必要信息；DB／GS 沿用现有流程，人工从内容中台拉取任务 ID 后进行。</div><div class="diagram-note"><b>全集任务与交付批次分开管理</b>全部集纳入任务，允许按集生产。回传批次需与平台对齐；首批建议全集齐备。生成、合成与平台接收分别记录状态。</div></div>
+<div class="terminal-settings"><h3>期望终版：节点配置与路径默认行为</h3><p>原字幕生产统一自动触发。AIPE 可按节点组合人工与自动处理；智能速翻、智能速配的原字幕质量，以及适用的配音前置与配音生成，按自动判断处置推进，无需正常人工发起或处理。智能速翻跳过配音前置与配音。</p><div class="control-dimensions"><div><h4>执行触发</h4><p>适用节点可选人工／自动；原字幕固定自动触发</p></div><div><h4>质量判断</h4><p>人工审校／自动 QC</p></div><div><h4>问题处置</h4><p>人工 PE／Agent 按 Skill 修复</p></div><div><h4>阶段放行</h4><p>人工确认／达标自动放行</p></div></div><p class="muted-caption">配置能力支持不同业务组合，流程图展示各路径预期的运行方式。智能路径自动检查、修复并复检；在支持人工确认的节点选择人工确认时才等待。翻译与配音分别维护质量规则和阈值，硬性校验单独判断。</p></div>
+</div></section>
+
+<section id="agent"><div class="wrap"><div class="section-head"><div><div class="section-title"><span class="section-no">03</span><h2>第一版配音 Agent 如何插入流程</h2></div><p>配音生成后，人工选择任务或片段并手动发起 Agent；未发起则沿用原有 PE 流程。Agent 以已确认的字幕、说话人与音色为输入，按内置操作规范与 Skill 处理并复检。</p></div><span class="key"><i class="swatch new"></i>V1-B · 手动发起试点</span></div>
+<div class="agent-components"><div><h4>质检与复检规则</h4><p>问题定义、证据、合格条件及放行判断。</p></div><div><h4>PE 操作规范／Skill</h4><p>适用条件、策略选择、操作步骤及复检项。</p></div><div><h4>执行工具</h4><p>抽卡、调参、调速、原人声编排及候选保存。</p></div><div><h4>验证样本</h4><p>人工认可结果、失败案例和质量对比方法。</p></div><div><h4>决策与执行记录</h4><p>问题、理由、动作、版本、复检结果与消耗。</p></div></div>
+<div class="loop" aria-label="配音 Agent 执行流程"><div class="loop-step">手动发起<small>选择任务／片段范围</small></div><div class="loop-step">读取并诊断<small>上下文／QC／原因</small></div><div class="loop-step">选择处理路线<small>匹配 Skill 与权限</small></div><div class="loop-step">执行并保存<small>生成候选与版本</small></div><div class="loop-step">复检与比较<small>验证是否有效改善</small></div><div class="loop-step">决定下一步<small>继续／修复／接管</small></div></div>
+<div class="decision-rows"><div class="decision"><h4>满足条件 → 按配置继续</h4><p>问题已解决、结果有效保存、复检满足条件；若配置保留 PE，则等待确认后继续。</p></div><div class="decision"><h4>仍有可用路线 → 继续修复</h4><p>有其他已授权且适用的处理方法，尝试与消耗仍在约定范围内，记录结果并再次复检。</p></div><div class="decision"><h4>无法自动解决 → 人工接管</h4><p>无可执行路线、缺工具、适用路线持续失败，或需要尚未定义的业务取舍；附证据和已尝试动作。</p></div></div>
+<div class="sample-strip"><div class="sample"><h4>候选场景 A · 配音超时</h4><p>判断时间窗、译文长度与生成结果，选择抽卡、调速或提出改写建议。涉及改写时衔接译文复核。</p></div><div class="sample"><h4>候选场景 B · 独立非语言表演</h4><p>喊叫、苦笑等无其他对白混入的片段，保留对应分离原人声；协调 TTS 覆盖，复检边界与重复发声。</p></div><div class="sample"><h4>候选场景 C · 多角色重叠对白</h4><p>基于已确认的说话人与时间，分别设置段落 TTS 并混音；复检角色对应、对白完整及可懂度。</p></div></div>
+<p class="muted-caption">首批场景从样本与工具条件中选择，尚未承诺全部覆盖。建议验收至少一个场景完成真实执行、候选保存、复检及人工 PE 对比。</p>
+</div></section>
+
+<section id="scope"><div class="wrap"><div class="section-head"><div><div class="section-title"><span class="section-no">04</span><h2>第一版交付范围</h2></div><p>三个可运行工作包并行建设，两份 Agent 方案为后续阶段提供实施依据。</p></div></div>
+<div class="work-grid"><article class="work"><div class="work-id">V1-A</div><h3>需求接入与流程接续</h3><p>三路接入、全集任务、按路径设置与推进；AIPE 保留人工创建／发起翻译与人工发起配音，智能路径复用自动步骤。补充进度追踪和恢复。</p><div class="delivery">交付：可运行功能＋三路接入联调。</div></article><article class="work"><div class="work-id">V1-B</div><h3>配音 Agent 最小试点</h3><p>手动发起入口与处理范围选择、配音 QC、PE 操作规范／Skill、工具封装、样本验证、候选保存与复检，形成限定场景执行闭环。</p><div class="delivery">交付：方案＋可运行试点＋对比验证结果。</div></article><article class="work"><div class="work-id">V1-C</div><h3>合成接续与社媒回传</h3><p>社媒智能速翻／速配合成后自动回传视频与必要信息，核对接收、去重和失败补发；DB／GS 沿用现有人工拉取任务 ID 的流程。</p><div class="delivery">交付：可运行功能＋社媒平台真实接口联调。</div></article></div>
+<div class="scheme-row"><article class="scheme"><h3>V1-D · 原字幕 Agent 方案</h3><p>原文、说话人、起止时间及重叠对白的 QC、操作规范／Skill、工具缺口、样本、复检和分流。第一版交付产品与技术方案。</p></article><article class="scheme"><h3>V1-E · 翻译 Agent 方案</h3><p>语义、漏译、术语称谓、上下文和长度的独立质量规则，及操作规范／Skill、修复、复检和工具需求。第一版交付产品与技术方案。</p></article></div>
+<table class="scope-table"><thead><tr><th scope="col">改造对象</th><th scope="col">第一版落点</th><th scope="col">后续演进</th></tr></thead><tbody><tr><td>创建入口与流程设置</td><td>扩展统一创建能力；接入来源、优先级、人工节点、合成及回传设置。</td><td>按已验证能力逐步扩大自动执行范围。</td></tr><tr><td>Smart Flow 与阶段任务</td><td>复用现有自动任务；补齐配置判断、人工后接续、等待原因及恢复，兼容现有处理模式。</td><td>连接各阶段 QC、修复与自动放行。</td></tr><tr><td>字幕与配音编辑器</td><td>复用人工 PE 和配音工具；补充配音 Agent 手动发起入口、任务／片段范围选择、结果保存及复检记录。</td><td>逐步加入原字幕、翻译等 Agent 能力。</td></tr><tr><td>视频任务中心与交付</td><td>接续自动合成，关联实际产物、批次完整性和社媒接收状态。</td><td>成品内容审校、内容中台回传及更多译配产物。</td></tr></tbody></table>
+<div class="agreement"><h3>实施前需对齐的关键条件</h3><ul><li>首批业务、语言、剧型、人工 PE 节点和配音试点场景。</li><li>GS／社媒表格产品、字段映射、有效增量规则及跨来源重复需求的处理。</li><li>社媒平台视频规格、上传或拉取方式、回传批次、接收状态、查询与去重协议。</li><li>自动改写、调速、音色调整等动作边界，及质量、尝试次数与消耗指标。</li></ul></div>
+<details><summary>现有流程的代码依据</summary><ul><li>创建与模式说明：<code>CreateTaskModal.tsx:488</code>；智能创建入口：<code>useTaskCreate.tsx:435</code>。</li><li>AIPE 创建前按历史提取资产分流：<code>useTaskCreate.tsx:519–595</code>；术语准备完成后人工发起翻译：<code>translate.ts:703</code>；发起配音接口：<code>translate.ts:658</code>。</li><li>Smart Flow 以翻译或配音状态判断完成：<code>SmartFlowOrchestrationServiceImpl.java:827</code>。</li><li>视频合成独立提交，可按配置保留原音轨；包含阶段与字幕校验及跳过处理：<code>VideoSynthesisServiceImpl.java:172</code>。</li><li>当前能力依据本地代码核查；实际执行效果和接口复用范围需通过联调验证。</li></ul></details>
+</div></section>
+</main>
+<footer><div class="wrap footer-links"><span>Drama Verse · 短剧译配自动化</span><a href="./整体建设路线与第一版范围.md">配套建设路线</a><a href="./产品架构与功能设计_讨论稿.md">配套产品架构与功能设计</a></div></footer>
+<script>
+(() => {
+  const modeButtons = [...document.querySelectorAll('[data-mode]')];
+  const descriptions = {
+    aipe: 'AIPE · 原字幕生产自动触发；第一版保留人工创建／发起翻译与人工发起配音。历史提取资产满足条件时可自动创建翻译任务；DB／GS 交付沿用现有人工流程。',
+    subtitle: '智能速翻 · 自动提取与翻译，跳过配音前置、TTS 与配音 Agent。社媒任务合成字幕视频后，自动回传视频及必要信息；DB／GS 仍按现有人工流程进行。',
+    smart: '智能速配 · 自动提取、翻译、音色准备与配音，配音生成后可手动发起 Agent 试点。社媒任务合成后自动回传视频及必要信息；DB／GS 仍按现有人工流程进行。'
+  };
+  const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+  const node = (title, body, kind = '', status = '现有', human = '') =>
+    `<div class="node ${kind}"><div class="node-title">${escape(title)}<span class="status">${escape(status)}</span></div>${body ? `<small>${escape(body)}</small>` : ''}${human ? `<div class="human-label">${escape(human)}</div>` : ''}</div>`;
+  const sequence = (...items) => items.join('<div class="down" aria-hidden="true">↓</div>');
+  const note = (body, plan = false) => `<div class="under-note${plan ? ' plan-note' : ''}">${escape(body)}</div>`;
+  const future = (title, body) => node(title, body, 'future', '终版目标');
+  const sourceList = '<div class="source-grid"><div class="source">DB 大数据接口<small>剧 ID／语言／优先级</small></div><div class="source">GS 在线表格<small>新增有效需求</small></div><div class="source">社媒在线表格<small>与 GS 共用增量逻辑</small></div></div>';
+  const trial = () => '<div class="agent-insert"><p class="branch-label">配音生成后，可手动发起配音 Agent</p><div class="branch-options"><div class="branch-option"><span>手动发起</span>' + node('配音 Agent 处理与复检', '人工选择处理范围并发起 → 诊断 → 选择 Skill → 调用工具 → 保存候选 → 复检。', 'new', '新增 · V1-B') + '</div><div class="branch-option"><span>未发起 · 沿用业务流程</span>' + node('原有配音 PE／确认', '按业务质量要求使用现有编辑器处理，无需等待 Agent。', '', '复用') + '</div></div><div class="merge-label">↓ 按业务要求完成 PE／确认后进入下游；Agent 无法解决的问题交回 PE 处理</div></div>' + note('第一版由人工选择任务或片段并发起 Agent；Agent 在支持的场景与动作权限内执行，保留候选及复检记录。');
+
+  function rowsFor(mode) {
+    const aipe = mode === 'aipe';
+    const subtitle = mode === 'subtitle';
+    return [
+      {
+        stage: '01 需求接入', detail: '选剧结果进入 DV',
+        current: sequence(node('选剧结果', 'DB 自动选剧；GS、社媒人工选剧。', '', '业务输入'), node('人工在 DV 创建任务', '填写剧 ID、目标语言，选择任务类型及处理模式。', '', '现有入口')),
+        first: sequence(sourceList, node('需求校验、去重与接入记录', '共用表格增量检查点与重试；各来源分别绑定生产路径和设置。', 'new', '新增 · V1-A')) + note('自动创建由外部接入触发；手动创建入口保留。'),
+        final: future('选剧结果持续自动接入', '接入 DB、GS 和社媒需求，校验、去重并记录来源；业务配置决定后续生产方式。')
+      },
+      {
+        stage: '02 创建全集', detail: '素材与任务路径',
+        current: node('按所选模式创建任务', aipe ? '先校验提取资产。没有可用提取资产时先建提取任务；已有资产时可创建翻译任务，仍受前置条件约束。' : subtitle ? '创建字幕翻译的 Smart Flow 计划，自动准备前置提取资产。' : '创建翻译配音的 Smart Flow 计划，自动准备前置资产与音色方式。'),
+        first: sequence(node('读取原语言与全集资产', '根据剧 ID 从内容中台读取，无需上游提供原语言或集数。', 'changed', '接续 · V1-A'), node('按路径创建全部集相关任务', aipe ? 'AIPE：无可用历史资产先建提取任务；资产满足条件时可自动创建翻译任务。' : subtitle ? '智能速翻：创建全集字幕翻译计划，不创建配音生产步骤。' : '智能速配：创建全集翻译配音计划，绑定已有智能音色方式。', 'new', '新增 · V1-A')),
+        final: future('全集任务＋节点设置快照', '任务类型决定是否配音、是否需要视频；各节点单独配置触发、判断、处置与放行，AIPE／Smart Flow 可作默认模板。')
+      },
+      {
+        stage: '03 原字幕', detail: '文本／说话人／时间',
+        current: sequence(node('原字幕生产：自动触发', '提取任务创建后，系统自动提取或复用原字幕。', '', '现有'), node(aipe ? '提取完成后人工原文 PE' : '自动推进翻译', aipe ? '校对文本、说话人和起止时间。未复用历史资产的流程，后续由人工创建／发起翻译。' : 'Smart Flow 在前置字幕资产就绪后继续翻译。', '', '现有', aipe ? '人工校对／保存 → 人工进入翻译步骤' : '提取完成 → 自动推进')),
+        first: sequence(node('原字幕生产：自动触发', '复用当前自动提取／读取原字幕能力；人工原文 PE 与生产触发分别表达。', '', '复用'), node(aipe ? '保留原文 PE 与翻译人工触发边界' : '复用智能路径自动推进', aipe ? '原文保存或提取完成不等于发起翻译；已有历史资产的创建分支按现有前置规则处理。' : '前置字幕资产就绪后继续翻译，沿用现有 Smart Flow。', aipe ? 'changed' : '', aipe ? '调整 · V1-A' : '复用')) + note('方案 · V1-D：原字幕 Agent 的 QC、操作规范／Skill、工具、样本与分流，本期只出方案。', true),
+        final: sequence(future('原字幕生产：自动触发', '系统自动提取或复用原字幕，资产就绪后进入质量检查。'), future(aipe ? '原字幕质量：人工／自动判断处置' : '原字幕质量：自动判断处置', aipe ? '按设置人工校对或自动 QC；Agent 按 Skill 修复并复检，人工确认或达标自动放行。' : '自动检查文本、说话人及时间，Agent 按 Skill 修复并复检；达标后自动继续，无需人工发起或正常处置。'))
+      },
+      {
+        stage: '04 翻译与前置', detail: subtitle ? '译文；无需音色' : '译文／角色音色',
+        current: aipe ? sequence(node('人工创建／发起翻译', '沿用现有前置校验与人工发起入口；任务已创建不代表翻译已经执行。'), node('译文 PE 与角色音色确认', '人工校对译文，确认说话人与音色，为人工发起配音准备。')) : node('自动发起翻译', subtitle ? '翻译完成即到达智能速翻的生产完成状态，不做音色匹配或配音。' : '翻译后按智能匹配／复刻方式绑定音色，准备自动配音。'),
+        first: aipe ? sequence(node('人工创建／发起翻译', '沿用现有 AIPE 操作。历史提取资产满足条件时允许自动创建翻译任务，发起仍受现有前置与人工控制。', '', '保留人工'), node('译文 PE 与音色确认', '完成后等待人工发起配音；不以保存译文代替发起配音。', '', '保留人工')) + note('方案 · V1-E：翻译质量规则、操作规范／Skill 与复检，本期只出方案。', true) : node('复用自动翻译', subtitle ? '字幕翻译完成后按所需产物分流，跳过音色与配音步骤。' : '自动翻译与音色准备沿用 Smart Flow；翻译内容自动审校与修复本期只出方案。', '', '复用') + note('方案 · V1-E：翻译 Agent 质量规则独立于配音，后续实现自动 QC 与修复。', true),
+        final: sequence(future('翻译生成与质量控制', '人工／自动发起；人工审校或自动 QC＋Agent 修复；翻译独立质量规则与阈值，按配置放行。'), subtitle ? node('不经过配音前置', '字幕翻译无需配音音色绑定，直接进入字幕产物或字幕视频步骤。', 'skipped', '跳过') : future(aipe ? '配音前置：人工／自动确认' : '配音前置：自动判断处置', aipe ? '说话人、角色音色及参考素材按设置由人工或自动检查处理。' : '自动检查说话人、角色音色和参考素材，按适用方法调整并复检，达标后自动进入配音。'))
+      },
+      {
+        stage: '05 配音', detail: subtitle ? '本路径跳过' : '生成／PE／Agent',
+        current: subtitle ? node('不经过配音', '智能速翻不执行 TTS、不绑定配音音色。', 'skipped', '跳过') : aipe ? sequence(node('人工发起配音', '用户确认译文与音色后，从现有入口发起。', '', '人工发起'), node('人工配音 PE', '试听、抽卡、调参、原人声保留并保存结果。')) : node('自动发起配音', 'Smart Flow 推进至配音完成；需要时人工进入编辑器处理。'),
+        first: subtitle ? node('不经过配音与配音 Agent', '直达下游产物步骤；V1-B 不适用于智能速翻。', 'skipped', '跳过') : node(aipe ? '人工发起配音' : '自动发起配音', aipe ? '保持现有 AIPE 入口和人工发起方式；配音生成后可另行手动发起 Agent。' : '复用 Smart Flow 自动生成配音；生成后可另行手动发起 Agent。', '', aipe ? '保留人工' : '复用') + trial(),
+        final: subtitle ? node('不经过配音', '智能速翻不执行 TTS、配音 QC 或配音修复。', 'skipped', '跳过') : sequence(future(aipe ? '配音生成：人工／自动发起' : '配音生成：自动发起', aipe ? '按节点设置人工发起或条件满足后自动发起配音。' : '译文与配音前置条件满足后，系统自动发起配音，无需人工操作。'), future(aipe ? '配音质量：人工／自动判断处置' : '配音质量：自动判断处置', aipe ? '人工 PE 或 Agent 选择抽卡、调参、调速、改写、原人声等 Skill，执行、保存并复检；按设置放行。' : '自动 QC 定位问题，Agent 选择抽卡、调参、调速、改写或原人声等 Skill，保存并复检；达标后自动继续。'))
+      },
+      {
+        stage: '06 视频合成', detail: '触发／校验／内容质量',
+        current: sequence(node('人工提交视频合成', subtitle ? '需要字幕视频时保留原音轨，配置字幕擦除／烧录等参数。' : '配置音频、字幕擦除／烧录等参数后提交合成。'), node('任务中心查看合成结果', '合成可能跳过部分集，需核对实际成品与失败原因。')),
+        first: sequence(node('满足生产条件后自动提交合成', subtitle ? '仅在需要成品视频且启用自动合成时执行；保留原音轨，不等待配音。' : aipe ? '人工完成并确认相关 PE 后，按已启用合成设置检查输入，再接续合成。' : '配音及所需确认完成后，按合成设置自动提交。', 'changed', '接续 · V1-C'), node('基础文件与批次完整性校验', '检查文件可读、剧／语言／集／版本关联及视频齐备；区分成功、跳过与失败。', 'new', '新增 · V1-C')) + note('本期尚不实现成品内容级自动 QC 与 Agent 修复。'),
+        final: sequence(future('合成触发与成品质量控制', '人工／自动提交；人工验收或自动检查音画同步、音轨、字幕、黑帧等内容，按需修复／重合成并复检。'), future('成品放行：人工确认／自动放行', '以有效版本和所需批次为依据；配置人工确认时暂停等待，达标自动放行仅在授权范围生效。'))
+      },
+      {
+        stage: '07 交付', detail: '产物／目标／接收核对',
+        current: aipe ? node('DB／GS：沿用当前交付流程', '人工从内容中台拉取任务 ID，按当前流程进行后续操作。', '', '现有人工流程') : sequence(node('下载视频或字幕产物', '使用现有下载能力，交付由业务方式承接。'), node('尚未形成自动接收核对闭环', '本次核查的创建、Smart Flow 和合成路径未包含社媒回传闭环。', 'faint', '待建设')),
+        first: aipe ? node('DB／GS：保留当前交付方式', '按现有流程从内容中台手动拉取任务 ID 后进行，不纳入本期社媒自动回传。', '', '沿用现有') : sequence(node('社媒：合成视频及必要信息自动回传', '智能速翻／智能速配合成成功并通过基础校验后，自动回传社媒分销平台；附剧 ID、语言、集编号、版本等必要信息。', 'new', '新增 · V1-C'), node('接收核对、去重与失败补发', '查询或回执确认接收；超时先查后补发，按约定批次记录交付结果。', 'new', '新增 · V1-C')) + note('DB／GS 仍按现有流程从内容中台手动拉取任务 ID 后进行；本期新增自动回传用于社媒智能生产。'),
+        final: sequence(future('按目标配置产物与交付触发', '内容中台／社媒分销平台分别配置视频与译配产物；支持人工交付或放行后自动交付。'), future('接收核对与完成确认', '核对目标接收、数量、版本和批次；超时先查结果，再按规则补发。鉴权失效、平台持续拒收或重试达上限时，转交付负责人排查，展示失败原因、已尝试动作及恢复入口。'))
+      }
+    ];
+  }
+
+  function setMode(mode) {
+    if (!Object.hasOwn(descriptions, mode)) return;
+    modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    document.getElementById('mode-description').textContent = descriptions[mode];
+    const labels = ['现有生产流程', '第一版生产流程', '期望终版生产流程'];
+    const captions = ['当前模式的实际触发与处理路径。', '保留模式边界，按业务分流交付。', mode === 'aipe' ? '原字幕自动生产，其余适用节点按设置处理。' : '智能路径自动推进；速翻跳过配音相关步骤。'];
+    const heading = '<div class="spacer"></div>' + labels.map((label, index) => `<div class="lane-heading ${index === 1 ? 'target' : index === 2 ? 'terminal' : ''}"><h3>${label}</h3><p>${captions[index]}</p></div>`).join('');
+    const rows = rowsFor(mode).map((row, index, all) => `<div class="stage-label"><b>${escape(row.stage)}</b><span>${escape(row.detail)}</span></div>` + ['current', 'first', 'final'].map((key, column) => `<div class="cell ${index === all.length - 1 ? 'last' : ''}" data-lane="${labels[column]}" data-stage="${index + 1}" data-column="${key}">${row[key]}</div>`).join('')).join('');
+    document.getElementById('flow-comparison').innerHTML = heading + rows;
+  }
+  modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+  setMode('aipe');
+})();
+</script>
+</body>
+</html>
