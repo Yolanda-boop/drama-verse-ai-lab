@@ -50,6 +50,9 @@
   function close() {if(busy)return;d.close();draft=null;boxEditId=null;}
   function render() {
     document.body.classList.toggle('stage-extract',stage==='extract');
+    $('#export-media-group').hidden=stage==='extract';
+    $('#export-menu [data-action="download-audio"]').hidden=stage!=='dubbing';
+    $('#export-menu [data-action="download-video"]').hidden=stage==='extract';
     $$('.demo-bar [data-stage]').forEach(b=>b.classList.toggle('active',b.dataset.stage===stage));
     $('#chapter-title').textContent=`第 ${ep} 集`;$('#episode').value=ep;
     $('#task-type').textContent=stage==='extract'?'字幕资产提取':'翻译并配音';
@@ -336,7 +339,7 @@
     else if(a==='finish')finish();
     else if(a==='terms')modal('AI术语映射','沿用项目当前术语',`<div class="result-list"><div><span>盛华集团</span><span>Shenghua Group</span></div><div><span>顾言</span><span>Gu Yan</span></div><div><span>林念</span><span>Lin Nian</span></div></div><p>画面字与对白字幕共用项目术语，修改画面字不会新增说话人。</p>`,B('关闭','close'),'tags');
     else if(a==='export'){const menu=$('#export-menu'),button=$('.export-dropdown [data-action="export"]');if(menu&&button){const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));menu.classList.toggle('open',!open);}}
-    else if(a==='download-subtitles'||a==='download-audio'){toast('该原型仅演示画面字导出',true);}
+    else if(a==='download-subtitles'||a==='download-audio'||a==='download-video'){toast('该原型仅演示画面字导出',true);}
     else if(a==='download-screen-xlsx')downloadScreenXlsx();
     else if(a==='zoom-in'||a==='zoom-out'){zoom=Math.max(100,Math.min(300,zoom+(a==='zoom-in'?25:-25)));renderTimeline();}
     else if(a==='seek')seek(+b.dataset.time);
