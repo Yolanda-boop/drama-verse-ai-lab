@@ -681,12 +681,43 @@
 
     .menu-option .left {
       min-width: 0;
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 5px;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
+    }
+
+    .menu-option .name {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .note-icon {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      color: var(--text-4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+    }
+
+    .note-icon:hover {
+      color: #c4b5fd;
+      background: rgba(124,58,237,0.16);
+    }
+
+    .note-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
     }
 
     .menu-option .en {
@@ -1635,74 +1666,67 @@
         <button class="star-btn" data-star>☆</button>
       </div>
       <div class="menu-section">自定义收藏</div>
-      <div class="menu-option favorite" data-select="emotion" data-cn="自信" data-en="confident">
-        <span class="left">自信</span>
-        <button class="star-btn on" data-star>★</button>
-      </div>
-      <div class="menu-option favorite" data-select="emotion" data-cn="克制" data-en="restrained">
-        <span class="left">克制</span>
-        <button class="star-btn on" data-star>★</button>
-      </div>
+      <div id="emotionFavoriteList"></div>
       <div class="menu-section">基础情绪</div>
-      <div class="menu-option favorite" data-select="emotion" data-cn="开心" data-en="happy" data-origin="preset" data-strength="3">
-        <span class="left">开心 <span class="strength-mark">强度3</span><span class="en">· happy</span></span>
-        <button class="star-btn on" data-star>★</button>
-      </div>
-      <div class="menu-option" data-select="emotion" data-cn="悲伤" data-en="sad">
-        <span class="left">悲伤 <span class="en">· sad</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="开心" data-en="ecstatic">
+        <span class="left">开心 <span class="en">· ecstatic</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="愤怒" data-en="angry">
-        <span class="left">愤怒 <span class="en">· angry</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="悲伤" data-en="devastated">
+        <span class="left">悲伤 <span class="en">· devastated</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="恐惧" data-en="fearful">
-        <span class="left">恐惧 <span class="en">· fearful</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="愤怒" data-en="enraged">
+        <span class="left">愤怒 <span class="en">· enraged</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="厌恶" data-en="disgusted">
-        <span class="left">厌恶 <span class="en">· disgusted</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="恐惧" data-en="terrified">
+        <span class="left">恐惧 <span class="en">· terrified</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="惊讶" data-en="surprised">
-        <span class="left">惊讶 <span class="en">· surprised</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="厌恶" data-en="revolted">
+        <span class="left">厌恶 <span class="en">· revolted</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="平静" data-en="calm">
-        <span class="left">平静 <span class="en">· calm</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="惊讶" data-en="shocked">
+        <span class="left">惊讶 <span class="en">· shocked</span></span>
+        <button class="star-btn" data-star>☆</button>
+      </div>
+      <div class="menu-option" data-select="emotion" data-cn="平静" data-en="deeply peaceful">
+        <span class="left">平静 <span class="en">· deeply peaceful</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
       <div class="menu-section">进阶情绪</div>
-      <div class="menu-option" data-select="emotion" data-cn="兴奋" data-en="excited">
-        <span class="left">兴奋 <span class="en">· excited</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="兴奋" data-en="exhilarated">
+        <span class="left">兴奋 <span class="en">· exhilarated</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="温柔" data-en="gentle">
-        <span class="left">温柔 <span class="en">· gentle</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="温柔" data-en="deeply affectionate">
+        <span class="left">温柔 <span class="en">· deeply affectionate</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="严肃" data-en="serious">
-        <span class="left">严肃 <span class="en">· serious</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="严肃" data-en="gravely serious">
+        <span class="left">严肃 <span class="en">· gravely serious</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="疑惑" data-en="confused">
-        <span class="left">疑惑 <span class="en">· confused</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="疑惑" data-en="completely baffled">
+        <span class="left">疑惑 <span class="en">· completely baffled</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="紧张" data-en="nervous">
-        <span class="left">紧张 <span class="en">· nervous</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="紧张" data-en="panicked">
+        <span class="left">紧张 <span class="en">· panicked</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="失落" data-en="dejected">
-        <span class="left">失落 <span class="en">· dejected</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="失落" data-en="utterly hopeless">
+        <span class="left">失落 <span class="en">· utterly hopeless</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="嘲讽" data-en="mocking">
-        <span class="left">嘲讽 <span class="en">· mocking</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="嘲讽" data-en="bitterly contemptuous">
+        <span class="left">嘲讽 <span class="en">· bitterly contemptuous</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
-      <div class="menu-option" data-select="emotion" data-cn="哭泣" data-en="crying">
-        <span class="left">哭泣 <span class="en">· crying</span></span>
+      <div class="menu-option" data-select="emotion" data-cn="哭泣" data-en="wailing">
+        <span class="left">哭泣 <span class="en">· wailing</span></span>
         <button class="star-btn" data-star>☆</button>
       </div>
     </div>
@@ -1742,10 +1766,7 @@
         <button class="star-btn" data-star>☆</button>
       </div>
       <div class="menu-section">自定义收藏</div>
-      <div class="menu-option favorite" data-select="delivery" data-cn="克制低声" data-en="soft restrained">
-        <span class="left">克制低声</span>
-        <button class="star-btn on" data-star>★</button>
-      </div>
+      <div id="deliveryFavoriteList"></div>
       <div class="menu-section">音量强弱</div>
       <div class="menu-option favorite" data-select="delivery" data-cn="轻柔" data-en="soft" data-origin="preset">
         <span class="left">轻柔 <span class="en">· soft</span></span>
@@ -1852,28 +1873,53 @@
         <span class="left">空</span>
       </div>
       <div class="menu-section">自定义收藏</div>
-      <div class="menu-option favorite" data-select="batchEmotion" data-cn="自信" data-en="confident">
-        <span class="left">自信</span>
-      </div>
-      <div class="menu-option favorite" data-select="batchEmotion" data-cn="克制" data-en="restrained">
-        <span class="left">克制</span>
-      </div>
+      <div id="batchEmotionFavoriteList"></div>
       <div class="menu-section">基础情绪</div>
-      <div class="menu-option favorite" data-select="batchEmotion" data-cn="开心" data-en="happy" data-origin="preset" data-strength="3">
-        <span class="left">开心 <span class="strength-mark">强度3</span><span class="en">· happy</span></span>
+      <div class="menu-option" data-select="batchEmotion" data-cn="开心" data-en="ecstatic">
+        <span class="left">开心 <span class="en">· ecstatic</span></span>
       </div>
-      <div class="menu-option" data-select="batchEmotion" data-cn="悲伤" data-en="sad">
-        <span class="left">悲伤 <span class="en">· sad</span></span>
+      <div class="menu-option" data-select="batchEmotion" data-cn="悲伤" data-en="devastated">
+        <span class="left">悲伤 <span class="en">· devastated</span></span>
       </div>
-      <div class="menu-option" data-select="batchEmotion" data-cn="愤怒" data-en="angry">
-        <span class="left">愤怒 <span class="en">· angry</span></span>
+      <div class="menu-option" data-select="batchEmotion" data-cn="愤怒" data-en="enraged">
+        <span class="left">愤怒 <span class="en">· enraged</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="恐惧" data-en="terrified">
+        <span class="left">恐惧 <span class="en">· terrified</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="厌恶" data-en="revolted">
+        <span class="left">厌恶 <span class="en">· revolted</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="惊讶" data-en="shocked">
+        <span class="left">惊讶 <span class="en">· shocked</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="平静" data-en="deeply peaceful">
+        <span class="left">平静 <span class="en">· deeply peaceful</span></span>
       </div>
       <div class="menu-section">进阶情绪</div>
-      <div class="menu-option" data-select="batchEmotion" data-cn="温柔" data-en="gentle">
-        <span class="left">温柔 <span class="en">· gentle</span></span>
+      <div class="menu-option" data-select="batchEmotion" data-cn="兴奋" data-en="exhilarated">
+        <span class="left">兴奋 <span class="en">· exhilarated</span></span>
       </div>
-      <div class="menu-option" data-select="batchEmotion" data-cn="嘲讽" data-en="mocking">
-        <span class="left">嘲讽 <span class="en">· mocking</span></span>
+      <div class="menu-option" data-select="batchEmotion" data-cn="温柔" data-en="deeply affectionate">
+        <span class="left">温柔 <span class="en">· deeply affectionate</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="严肃" data-en="gravely serious">
+        <span class="left">严肃 <span class="en">· gravely serious</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="疑惑" data-en="completely baffled">
+        <span class="left">疑惑 <span class="en">· completely baffled</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="紧张" data-en="panicked">
+        <span class="left">紧张 <span class="en">· panicked</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="失落" data-en="utterly hopeless">
+        <span class="left">失落 <span class="en">· utterly hopeless</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="嘲讽" data-en="bitterly contemptuous">
+        <span class="left">嘲讽 <span class="en">· bitterly contemptuous</span></span>
+      </div>
+      <div class="menu-option" data-select="batchEmotion" data-cn="哭泣" data-en="wailing">
+        <span class="left">哭泣 <span class="en">· wailing</span></span>
       </div>
     </div>
   </div>
@@ -1893,9 +1939,7 @@
         <span class="left">空</span>
       </div>
       <div class="menu-section">自定义收藏</div>
-      <div class="menu-option favorite" data-select="batchDelivery" data-cn="克制低声" data-en="soft restrained">
-        <span class="left">克制低声</span>
-      </div>
+      <div id="batchDeliveryFavoriteList"></div>
       <div class="menu-section">音量强弱</div>
       <div class="menu-option favorite" data-select="batchDelivery" data-cn="轻柔" data-en="soft" data-origin="preset">
         <span class="left">轻柔 <span class="en">· soft</span></span>
@@ -2107,6 +2151,165 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
     }
 
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"]/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+      }[char]));
+    }
+
+    function assetTypeFromSelect(type) {
+      if (type === 'batchEmotion') return 'emotion';
+      if (type === 'batchDelivery') return 'delivery';
+      return type;
+    }
+
+    function findAssetIndex(type, value, strength) {
+      const assetType = assetTypeFromSelect(type);
+      return assets.findIndex(item => {
+        const sameStrength = strength ? Number(item.strength) === Number(strength) : !item.strength;
+        return item.type === assetType && item.value === value && sameStrength;
+      });
+    }
+
+    function currentEmotionStrength(type) {
+      const inputId = type === 'batchEmotion' ? 'batchEmotionStrengthInput' : 'emotionStrengthInput';
+      const input = document.getElementById(inputId);
+      return input ? Number(input.value) : undefined;
+    }
+
+    function renderNoteIcon(note) {
+      const text = escapeHtml(note || '');
+      if (!text) return '';
+      return `
+        <span class="note-icon" title="${text}" aria-label="备注：${text}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+          </svg>
+        </span>
+      `;
+    }
+
+    function renderFavoriteOption(item, selectType, withStar = true, showNote = true) {
+      const isPreset = (item.origin || 'custom') === 'preset';
+      const cn = escapeHtml(item.cn);
+      const value = escapeHtml(item.value);
+      const note = showNote ? (item.note || '') : '';
+      const strength = item.strength ? Number(item.strength) : undefined;
+      const strengthAttr = strength ? ` data-strength="${strength}"` : '';
+      const originAttr = ` data-origin="${isPreset ? 'preset' : 'custom'}"`;
+      const label = isPreset
+        ? `<span class="name">${cn}</span>${strength ? `<span class="strength-mark">强度${strength}</span>` : ''}<span class="en">· ${value}</span>`
+        : `<span class="name">${cn}</span>`;
+      return `
+        <div class="menu-option favorite" data-select="${selectType}" data-cn="${cn}" data-en="${value}"${originAttr}${strengthAttr}>
+          <span class="left">${label}</span>
+          ${showNote ? renderNoteIcon(note) : ''}
+          ${withStar ? '<button class="star-btn on" data-star>★</button>' : ''}
+        </div>
+      `;
+    }
+
+    function favoriteAssetForOption(option) {
+      const type = assetTypeFromSelect(option.dataset.select);
+      const value = option.dataset.en || option.dataset.cn;
+      const strength = option.dataset.strength ? Number(option.dataset.strength) : undefined;
+      return assets.find(item => {
+        const sameStrength = strength ? Number(item.strength) === strength : !item.strength;
+        return item.type === type && item.value === value && sameStrength;
+      });
+    }
+
+    function restoreStaticFavoriteOption(option) {
+      if (!option.dataset.originalLabel) return;
+      option.querySelector('.menu-option-body')?.remove();
+      option.querySelector('.note-icon')?.remove();
+      const left = document.createElement('span');
+      left.className = 'left';
+      left.innerHTML = option.dataset.originalLabel;
+      const star = option.querySelector('[data-star]');
+      option.insertBefore(left, star || null);
+    }
+
+    function decorateStaticFavoriteOption(option, item) {
+      const note = item.note || '';
+      const currentLabel = option.dataset.originalLabel || option.querySelector('.left')?.innerHTML || option.querySelector('.menu-option-line')?.innerHTML || '';
+      if (!currentLabel) return;
+      option.dataset.originalLabel = currentLabel;
+      const star = option.querySelector('[data-star]');
+      option.querySelector('.left')?.remove();
+      option.querySelector('.menu-option-body')?.remove();
+      option.querySelector('.note-icon')?.remove();
+      const left = document.createElement('span');
+      left.className = 'left';
+      left.innerHTML = currentLabel;
+      option.insertBefore(left, star || null);
+      if (note) {
+        const template = document.createElement('template');
+        template.innerHTML = renderNoteIcon(note).trim();
+        option.insertBefore(template.content.firstElementChild, star || null);
+      }
+    }
+
+    function syncStaticFavoriteNotes() {
+      const dynamicContainers = '#emotionFavoriteList, #deliveryFavoriteList, #batchEmotionFavoriteList, #batchDeliveryFavoriteList, #cueFavoriteGrid';
+      document.querySelectorAll('.menu-option[data-select]').forEach(option => {
+        const selectType = option.dataset.select;
+        if (selectType === 'batchEmotion' || selectType === 'batchDelivery') return;
+        if (option.closest(dynamicContainers)) return;
+        const item = option.classList.contains('favorite') ? favoriteAssetForOption(option) : null;
+        if (item) {
+          decorateStaticFavoriteOption(option, item);
+        } else {
+          restoreStaticFavoriteOption(option);
+        }
+      });
+    }
+
+    function renderFavoriteLists() {
+      const emotionFavorites = assets.filter(item => item.type === 'emotion');
+      const deliveryFavorites = assets.filter(item => item.type === 'delivery' && (item.origin || 'custom') === 'custom');
+      const emotionList = document.getElementById('emotionFavoriteList');
+      const deliveryList = document.getElementById('deliveryFavoriteList');
+      const batchEmotionList = document.getElementById('batchEmotionFavoriteList');
+      const batchDeliveryList = document.getElementById('batchDeliveryFavoriteList');
+
+      if (emotionList) emotionList.innerHTML = emotionFavorites.map(item => renderFavoriteOption(item, 'emotion', true)).join('');
+      if (deliveryList) deliveryList.innerHTML = deliveryFavorites.map(item => renderFavoriteOption(item, 'delivery', true)).join('');
+      if (batchEmotionList) batchEmotionList.innerHTML = emotionFavorites.map(item => renderFavoriteOption(item, 'batchEmotion', false, false)).join('');
+      if (batchDeliveryList) batchDeliveryList.innerHTML = deliveryFavorites.map(item => renderFavoriteOption(item, 'batchDelivery', false, false)).join('');
+    }
+
+    function setPresetFavoriteState(type, value, strength, favorited) {
+      const selectTypes = {
+        emotion: ['emotion', 'batchEmotion'],
+        delivery: ['delivery', 'batchDelivery'],
+        reaction: ['reaction'],
+      }[type] || [type];
+      selectTypes.forEach(selectType => {
+        document.querySelectorAll(`.menu-option[data-select="${selectType}"][data-origin="preset"]`).forEach(option => {
+          const sameValue = option.dataset.en === value;
+          const sameStrength = strength ? Number(option.dataset.strength) === Number(strength) : !option.dataset.strength;
+          if (!sameValue || !sameStrength) return;
+          option.classList.toggle('favorite', favorited);
+          const star = option.querySelector('[data-star]');
+          if (star) {
+            star.classList.toggle('on', favorited);
+            star.textContent = favorited ? '★' : '☆';
+          }
+        });
+      });
+    }
+
+    function renderAllCollections() {
+      renderAssets();
+      renderFavoriteLists();
+      renderCueFavorites();
+      syncStaticFavoriteNotes();
+    }
+
     function renderAssets() {
       const list = document.getElementById('assetList');
       const used = document.getElementById('usedAssetTags');
@@ -2154,8 +2357,9 @@
       if (!grid) return;
       const reactions = assets.filter(item => item.type === 'reaction' && (item.origin || 'custom') === 'custom');
       grid.innerHTML = reactions.map(item => `
-        <div class="menu-option favorite" data-select="reaction" data-cn="${item.cn}" data-en="${item.value}">
-          <span class="left">${item.cn}</span>
+        <div class="menu-option favorite" data-select="reaction" data-cn="${escapeHtml(item.cn)}" data-en="${escapeHtml(item.value)}">
+          <span class="left"><span class="name">${escapeHtml(item.cn)}</span></span>
+          ${renderNoteIcon(item.note)}
           <button class="star-btn on" data-star>★</button>
         </div>
       `).join('');
@@ -2255,34 +2459,42 @@
         event.stopPropagation();
         const option = star.closest('.menu-option');
         const type = option.dataset.select;
+        const assetType = assetTypeFromSelect(type);
         const cn = option.dataset.cn;
         const value = option.dataset.en || cn;
-        const existsIndex = assets.findIndex(item => item.type === type && item.value === value);
+        const origin = option.dataset.origin || (option.classList.contains('favorite') ? 'custom' : 'preset');
+        const strength = option.dataset.strength
+          ? Number(option.dataset.strength)
+          : (assetType === 'emotion' && origin === 'preset' ? currentEmotionStrength(type) : undefined);
+        const existsIndex = findAssetIndex(assetType, value, strength);
         if (existsIndex >= 0) {
+          const removed = assets[existsIndex];
           assets.splice(existsIndex, 1);
+          if ((removed.origin || 'custom') === 'preset') {
+            setPresetFavoriteState(removed.type, removed.value, removed.strength, false);
+          }
           star.classList.remove('on');
           star.textContent = '☆';
           showToast('已取消收藏');
-          renderAssets();
-          renderCueFavorites();
+          renderAllCollections();
         } else {
-          const origin = option.dataset.origin || (option.classList.contains('favorite') ? 'custom' : 'preset');
-          const strength = option.dataset.strength ? Number(option.dataset.strength) : undefined;
           assets.unshift({
-            type,
+            type: assetType,
             cn,
             value,
             strength,
             origin,
-            note: origin === 'preset' && type === 'emotion' && strength
+            note: origin === 'preset' && assetType === 'emotion' && strength
               ? `从预设情感标签收藏，仅代表强度${strength}对应的 ${value} 参数值。`
               : origin === 'preset' ? '从预设标签收藏。' : '从编辑器下拉收藏。',
           });
+          if (origin === 'preset') {
+            setPresetFavoriteState(assetType, value, strength, true);
+          }
           star.classList.add('on');
           star.textContent = '★';
           showToast(`已收藏：${cn}`);
-          renderAssets();
-          renderCueFavorites();
+          renderAllCollections();
         }
         return;
       }
@@ -2332,8 +2544,7 @@
         }
         input.value = '';
         if (remarkInput) remarkInput.value = '';
-        renderAssets();
-        renderCueFavorites();
+        renderAllCollections();
         if (type === 'reaction') {
           document.getElementById('cuePanel').classList.remove('open');
         }
@@ -2420,7 +2631,7 @@
       if (!trigger) return;
       trigger.addEventListener('click', () => {
         document.getElementById('assetDrawer').classList.add('open');
-        renderAssets();
+        renderAllCollections();
       });
     });
 
@@ -2497,21 +2708,29 @@
       if (editingAssetKey) {
         const index = assets.findIndex(item => `${item.type}|${item.value}` === editingAssetKey);
         if (index >= 0) {
+          const previous = assets[index];
+          const valueChanged = previous.value !== value;
+          const presetEditedToCustom = (previous.origin || 'custom') === 'preset' && (valueChanged || previous.type !== createAssetType);
+          const shouldReplacePresetNote = presetEditedToCustom && (!note || note === (previous.note || ''));
           assets[index] = {
-            ...assets[index],
+            ...previous,
             type: createAssetType,
-            cn: value,
+            cn: valueChanged || presetEditedToCustom ? value : previous.cn,
             value,
-            note,
+            origin: presetEditedToCustom ? 'custom' : previous.origin,
+            strength: presetEditedToCustom ? undefined : previous.strength,
+            note: shouldReplacePresetNote ? '由预设标签编辑为自定义标签。' : note,
           };
+          if (presetEditedToCustom) {
+            setPresetFavoriteState(previous.type, previous.value, previous.strength, false);
+          }
         }
       } else {
         assets.unshift({ type: createAssetType, cn: value, value, origin: 'custom', note });
       }
       document.getElementById('assetCreateForm').classList.remove('open');
       resetCreateForm();
-      renderAssets();
-      renderCueFavorites();
+      renderAllCollections();
       showToast(wasEditing ? '已更新标签收藏' : '已新增标签收藏');
     });
 
@@ -2550,16 +2769,20 @@
     document.getElementById('confirmDeleteAsset').addEventListener('click', () => {
       if (!pendingDeleteAsset) return;
       const index = assets.findIndex(item => item.type === pendingDeleteAsset.type && item.value === pendingDeleteAsset.value);
-      if (index >= 0) assets.splice(index, 1);
+      if (index >= 0) {
+        const removed = assets[index];
+        assets.splice(index, 1);
+        if ((removed.origin || 'custom') === 'preset') {
+          setPresetFavoriteState(removed.type, removed.value, removed.strength, false);
+        }
+      }
       pendingDeleteAsset = null;
       document.getElementById('deleteConfirm').classList.remove('open');
-      renderAssets();
-      renderCueFavorites();
+      renderAllCollections();
       showToast('已删除标签收藏');
     });
 
-    renderAssets();
-    renderCueFavorites();
+    renderAllCollections();
   </script>
 </body>
 </html>
