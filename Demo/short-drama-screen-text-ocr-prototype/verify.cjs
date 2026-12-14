@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require(process.env.DV_PLAYWRIGHT || 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+const {chromium} = require(process.env.DV_PLAYWRIGHT || 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1213-634-0_26.1213.634.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
 
 (async()=>{
   const browser=await chromium.launch({headless:true,channel:'msedge'});
@@ -13,6 +13,26 @@ const {chromium} = require(process.env.DV_PLAYWRIGHT || 'C:/Program Files/Window
   assert.equal(await page.locator('#filter-status').count(),0);assert.equal(await page.locator('[data-action="trash"]').count(),0);assert.equal(await page.locator('[data-action="translate-all"]').count(),0);
   assert.doesNotMatch(await page.locator('#screen-rows').innerText(),/定位\s*\d+%|OCR\s*\d+%/);assert.ok(await page.locator('[data-action="insert-between"]').count()>0);
   assert.match(await page.locator('#capture-button').getAttribute('title'),/拖拽框选/);
+  assert.doesNotMatch((await page.locator('.record-meta').allInnerTexts()).join(' '),/#|自动提取|框选 OCR|人工新增|待填写|人工已修改|当前定位/);
+  assert.match(await page.locator('.record-meta').first().innerText(),/^001/);assert.equal(await page.locator('[data-record="4"] .empty-content-badge').isVisible(),true);
+  assert.equal(await page.locator('#stage-notice').isVisible(),false);assert.equal(await page.locator('.video-foot,#list-count').count(),0);
+  assert.doesNotMatch(await page.locator('body').innerText(),/画面字已自动纳入翻译流程|点击画面字，定位对应时间与区域|按出现时间排序/);
+  const picker=page.locator('#track-picker'),trigger=page.locator('#track-picker-trigger');
+  await trigger.click();assert.equal(await picker.isVisible(),true);assert.equal(await page.locator('#track-picker-count').innerText(),'3/3');
+  const triggerRect=await trigger.boundingBox(),pickerRect=await picker.boundingBox();assert.ok(pickerRect.y+pickerRect.height<triggerRect.y);
+  const screenshotDir=path.join(__dirname,'screenshots');fs.mkdirSync(screenshotDir,{recursive:true});await page.screenshot({path:path.join(screenshotDir,'OCR_track_picker.png')});
+  for(const [key,lane] of [['source','source'],['target','target'],['screen','ocr']]){
+    await picker.locator(`[data-track-visibility="${key}"]`).uncheck();assert.equal(await page.locator(`#${lane}-lane`).isVisible(),false);assert.equal(await page.locator(`#label-${key}`).isVisible(),false);assert.equal(await picker.isVisible(),true);
+  }
+  assert.equal(await page.locator('#track-picker-count').innerText(),'0/3');assert.equal(await page.locator('#show-box').isChecked(),true);
+  await page.keyboard.press('Escape');assert.equal(await picker.isVisible(),false);assert.equal(await trigger.getAttribute('aria-expanded'),'false');assert.equal(await trigger.evaluate(el=>el===document.activeElement),true);
+  await page.reload();assert.equal(await page.locator('#track-picker-count').innerText(),'0/3');await trigger.click();
+  for(const key of ['source','target','screen'])await picker.locator(`[data-track-visibility="${key}"]`).check();
+  await page.locator('#screen-tab').click();assert.equal(await picker.isVisible(),false);
+  await page.locator('[data-stage="extract"]').click();await trigger.click();assert.equal(await page.locator('#track-picker-count').innerText(),'2/2');assert.equal(await picker.locator('[data-track-visibility="target"]').isVisible(),false);assert.equal(await page.locator('#target-lane').isVisible(),false);
+  await picker.locator('[data-track-visibility="screen"]').uncheck();await page.locator('[data-stage="dubbing"]').click();assert.equal(await page.locator('#track-picker-count').innerText(),'3/3');
+  await page.locator('[data-stage="extract"]').click();assert.equal(await page.locator('#track-picker-count').innerText(),'1/2');await trigger.click();await picker.locator('[data-track-visibility="screen"]').check();await trigger.click();
+  await page.locator('[data-stage="translation"]').click();assert.equal(await page.locator('#track-picker-count').innerText(),'3/3');
   assert.equal(await page.locator('#back-button').getAttribute('data-action'),null);await page.locator('.export-dropdown').hover();assert.equal(await page.locator('#export-menu').isVisible(),true);assert.match(await page.locator('#export-menu').innerText(),/画面字（\.xlsx）/);assert.doesNotMatch(await page.locator('#export-menu').innerText(),/JSON/);const exportDownload=page.waitForEvent('download');await page.locator('[data-action="download-screen-xlsx"]').click();assert.match((await exportDownload).suggestedFilename(),/画面字\.xlsx$/);
 
   await page.locator('[data-action="stage"][data-stage="extract"]').click();await page.locator('[data-action="extract"]').click();
@@ -28,7 +48,7 @@ const {chromium} = require(process.env.DV_PLAYWRIGHT || 'C:/Program Files/Window
 
   const firstInsert=page.locator('[data-action="insert-between"]').first();await firstInsert.click();assert.equal(await page.locator('#modal').isVisible(),false);const blank=page.locator('.inline-empty-row').last();assert.ok(await blank.count());assert.equal(await blank.locator('[data-field="source"]').inputValue(),'');await blank.locator('[data-field="source"]').fill('手动插入画面字');await blank.locator('[data-field="source"]').blur();assert.ok((await page.evaluate(()=>window.__DV_OCR__.snapshot())).rows.some(r=>r.source==='手动插入画面字'));
 
-  await page.locator('[data-record="1"] .record-meta').click();await page.locator('[data-record="1"] [data-action="translate-one"]').click();assert.match(await page.locator('[data-candidate-panel="1"]').innerText(),/正在生成候选译文|重新翻译候选/);await page.waitForFunction(()=>document.querySelector('[data-candidate-panel="1"] .candidate-loading')===null);assert.ok(await page.locator('[data-candidate-panel="1"] [data-action="adopt-translation-candidate"]').count());assert.equal(await page.locator('#modal').isVisible(),false);
+  await page.locator('[data-record="1"] .record-meta').click();await page.locator('[data-record="1"] [data-action="translate-one"]').click();await page.locator('[data-action="confirm-screen-translation"]').click();assert.match(await page.locator('[data-candidate-panel="1"]').innerText(),/正在生成候选译文|重新翻译候选/);await page.waitForFunction(()=>document.querySelector('[data-candidate-panel="1"] .candidate-loading')===null);assert.ok(await page.locator('[data-candidate-panel="1"] [data-action="adopt-translation-candidate"]').count());assert.equal(await page.locator('#modal').isVisible(),false);
 
   await page.locator('[data-action="batch-start-translate"]').click();assert.ok(await page.locator('[data-action="batch-select-empty"]').count());const emptyCount=await page.evaluate(()=>window.__DV_OCR__.snapshot().rows.filter(r=>r.ep===1&&!r.deleted&&!r.text).length);await page.locator('[data-action="batch-select-empty"]').click();assert.equal(await page.locator('[data-check]:checked').count(),emptyCount);assert.equal(await page.locator('#select-all').isVisible(),true);await page.locator('[data-action="batch-cancel"]').click();
 

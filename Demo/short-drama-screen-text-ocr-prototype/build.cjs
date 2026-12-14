@@ -2,13 +2,20 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = __dirname;
 const repo = 'C:/工作文件/ai-drama-translation';
-const runtime = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules';
-const editorCssPath = fs.readdirSync(path.join(repo, 'dist/assets')).find(name => /^editor-.*\.css$/.test(name));
-if (!editorCssPath) throw new Error('未找到 ai-drama-translation 的编辑器构建样式。');
-const source = fs.readFileSync(path.join(repo, 'dist/assets', editorCssPath), 'utf8');
+const runtime = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1213-634-0_26.1213.634.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules';
 const marker = '<!-- DV_SCREEN_TEXT_OCR_20261127 -->';
 const output = path.join(root, 'index.html');
 if (fs.existsSync(output) && !fs.readFileSync(output, 'utf8').includes(marker)) throw new Error('目标文件不属于本原型，拒绝覆盖。');
+const assetsPath = path.join(repo, 'dist/assets');
+let editorCssPath = fs.existsSync(assetsPath) ? fs.readdirSync(assetsPath).find(name => /^editor-.*\.css$/.test(name)) : null;
+// 真实前端改版后构建产物可能更名；保留此原型已引用的真实编辑器样式快照。
+let source = editorCssPath ? fs.readFileSync(path.join(assetsPath, editorCssPath), 'utf8') : null;
+if (!source && fs.existsSync(output)) {
+  source = fs.readFileSync(output, 'utf8').match(/<style>([\s\S]*?)<\/style>/)?.[1];
+  const mapPath = path.join(root, 'source-map.json');
+  editorCssPath = fs.existsSync(mapPath) ? path.basename(JSON.parse(fs.readFileSync(mapPath, 'utf8')).stylesheet) : 'preserved-editor.css';
+}
+if (!source) throw new Error('未找到真实编辑器样式或本原型既有样式快照。');
 const classes = {};
 for (const m of source.matchAll(/\.(_([A-Za-z][A-Za-z0-9]*)_([a-z0-9]+)_\d+)/g)) {
   if (['130bp', '6vifc', 'hlv8i', '1otq9'].includes(m[3])) classes[m[2]] = m[1];
