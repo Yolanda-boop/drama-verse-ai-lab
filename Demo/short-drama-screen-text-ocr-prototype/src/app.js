@@ -83,7 +83,8 @@
     const n=$('#stage-notice');n.className='notice '+(stage==='extract'?'soft':'');n.hidden=stage==='translation';
     n.innerHTML=stage==='extract'?`${I('scan-text')}<span>视觉定位模型和 OCR 模型已完成两阶段提取。${untranslated?`${untranslated} 条尚无译文`: '结果可直接进入后续翻译'}。</span>${B('创建翻译任务 →','launch','text small')}`:stage==='dubbing'?`${I('info')}<span>沿用翻译阶段画面字，支持直接编辑出现时间、拖动轨道滑块与重新框选 OCR。画面字不参与 TTS。</span>`:'';
     $('#subtitle-rows').innerHTML=[['林念','G1','这份合约，你应该很熟悉。','This contract should look familiar.'],['顾言','G1','你为什么会有这个？','How did you get this?'],['林念','G2','三年前，你亲手签下的名字。','You signed it yourself three years ago.'],['顾言','G2','林念，事情不是你想的那样。',"Lin Nian, it’s not what you think."],['林念','G3','那你告诉我，真相是什么？','Then tell me the truth.']].map((a,i)=>`<article class="subtitle-grid subtitle-record"><div class="speaker"><b>${a[0][0]}</b>${a[0]}</div><span class="group">${a[1]}</span><div><small>${time(5.2+i*4.2)} → ${time(8.6+i*4.2)}</small><textarea aria-label="第${i+1}段原文" readonly>${a[2]}</textarea></div><div><small>${time(5.2+i*4.2)} → ${time(8.6+i*4.2)}${stage==='dubbing'?' · TTS 已合成':''}</small><textarea aria-label="第${i+1}段译文" readonly>${a[3]}</textarea></div></article>`).join('');
-    renderRows();renderTimeline();renderFrame();icons();
+    state.episodeSubtitleTargets?.[ep]?.forEach((text,index)=>{const input=$$('#subtitle-rows .subtitle-record')[index]?.querySelectorAll('textarea')[1];if(input)input.value=text;});
+    renderRows();renderTimeline();renderFrame();renderEpisodePage();icons();
   }
   function renderRows() {
     const list=visible();
@@ -380,7 +381,7 @@
   function completeFinish(){state.finished[stage+':'+ep]=true;save();render();toast('本集画面字处理已完成，后续仍可继续修改');}
   function finish(){completeFinish();}
   function clearFilters(){search='';filterStatus='';filterOrigin='';lowOnly=false;const searchEl=$('#search'),statusEl=$('#filter-status'),sourceEl=$('#filter-source'),lowEl=$('#low-only');if(searchEl)searchEl.value='';if(statusEl)statusEl.value='';if(sourceEl)sourceEl.value='';if(lowEl)lowEl.checked=false;}
-  function goStage(s){setTrackPickerOpen(false);candidatePanel=null;pause();cancelCapture();stage=s;checked.clear();batchMode=null;render();}
+  function goStage(s){episodePage=false;setTrackPickerOpen(false);candidatePanel=null;pause();cancelCapture();stage=s;checked.clear();batchMode=null;render();}
   function setEpisode(e){candidatePanel=null;ep=Math.max(1,Math.min(3,e));checked.clear();clearFilters();selected=rows()[0]?.id;pause();seek(rows()[0]?.start||0);render();}
   function enterBatch(kind){candidatePanel=null;batchMode=kind;checked.clear();render();toast(kind==='translate'?'请选择需要翻译的画面字段落':'请选择需要删除的画面字段落');}
   function exitBatch(){batchMode=null;checked.clear();render();}
@@ -517,7 +518,8 @@
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&capture){cancelCapture();event.preventDefault();}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();save();toast('已保存至本地');}if(event.code==='Space'&&!d.open&&!event.target.matches('textarea,input,select,button')){event.preventDefault();$('#play-button').click();}});
   function downloadScreenXlsx(){const safe=v=>{const s=String(v??'');return '"'+(/^[=+@\-\t\r]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"';};const cols=['开始时间','画面字原文','画面字译文'];const text='\uFEFF'+[cols.map(safe).join(','),...rows().map(r=>[time(r.start),r.source,r.text].map(safe).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download=`DramaVerse_第${ep}集_画面字.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.querySelector('.export-dropdown [data-action="export"]')?.setAttribute('aria-expanded','false');document.querySelector('#export-menu')?.classList.remove('open');toast(`已导出第 ${ep} 集画面字表格`);}
   function help(){modal('交互演示说明','基于本地 Drama Verse 编辑器真实样式',`<p>① 顶部切换资产提取、翻译、配音三个阶段。<br>② “重新提取”会先由视觉定位模型找出画面字区域与出现时间，再由 OCR 模型识别文本；支持成功、部分失败和重试。所有结果默认进入翻译。<br>③ 视频上方“框选 OCR”支持真实拖拽选区；先展示 OCR Loading，新增结果进入列表，重新框选已有段落时候选显示在对应段落下方。<br>④ 画面字按出现时间排序；出现时间可直接在列表编辑，也可拖动画面字轨道固定长度滑块调整；视频预览当前进度时间可点击复制。<br>⑤ 批量翻译 / 批量删除先进入选择模式，确认后还会显示二次确认提示。刷新页面保留数据。</p><div class="modal-note">${I('info')}<span>这是独立 HTML 交互原型。场景画面、OCR 和翻译使用示例；未连接真实识别、翻译、配音或线上接口。长剧演示只包含 3 集。</span></div><p>界面样式直接引用本地前端构建 CSS；新增画面字功能单独实现。既有字幕编辑只展示上下文。</p>`,B('重置本原型数据','reset','danger')+B('开始体验','close','primary'),'info');}
-  window.__DV_OCR__={snapshot:()=>structuredClone(state),view:()=>({stage,tab,ep,selected,current,capture,playing,previewBoxSeconds:PREVIEW_BOX_SECONDS}),lastTranslationRequest:()=>structuredClone(lastTranslationRequest),storageKey:KEY};
+  /* EPISODES */
+  window.__DV_OCR__={snapshot:()=>structuredClone(state),view:()=>({stage,tab,ep,selected,current,capture,playing,page:episodePage?'episodes':'editor',previewBoxSeconds:PREVIEW_BOX_SECONDS}),lastTranslationRequest:()=>structuredClone(lastTranslationRequest),lastEpisodeTranslationRequest:()=>structuredClone(lastEpisodeTranslationRequest),storageKey:KEY};
   render();
 })();
 

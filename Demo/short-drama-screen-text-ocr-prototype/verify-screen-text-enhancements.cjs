@@ -60,7 +60,7 @@ const {chromium} = require(process.env.DV_PLAYWRIGHT || 'C:/Program Files/Window
     const oldText=(await snapshot()).rows.find(r=>r.id===3).text;
     await retranslate(3);assert.equal(await page.locator('#translation-instruction').getAttribute('maxlength'),'200');
     assert.equal(await page.locator('.translation-panel [data-action="adopt-translation-candidate"]').count(),0);
-    await page.locator('[data-action="terms"]').click();await page.locator('[data-term-target]').first().fill('Northstar Holdings');await page.locator('[data-action="save-terms"]').click();
+    await page.locator('.editorApp [data-action="terms"]').click();await page.locator('[data-term-target]').first().fill('Northstar Holdings');await page.locator('[data-action="save-terms"]').click();
     await page.locator('#translation-instruction').fill('请使用更简洁的英文');assert.match(await page.locator('#translation-instruction-count').innerText(),/9\/200/);
     await page.screenshot({path:path.join(__dirname,'screenshots','translation-instruction.png'),fullPage:true});
     await page.locator('[data-action="confirm-screen-translation"]').click();assert.equal(await page.locator('.translation-panel .candidate-loading').count(),1);
@@ -73,7 +73,7 @@ const {chromium} = require(process.env.DV_PLAYWRIGHT || 'C:/Program Files/Window
     await page.locator('#translation-instruction').fill('   ');await page.locator('[data-action="confirm-screen-translation"]').click();await waitCandidate();assert.ok(!Object.hasOwn(await request(),'instruction'));
     await page.locator('[data-action="adopt-translation-candidate"]').click();assert.match((await snapshot()).rows.find(r=>r.id===3).text,/Northstar Holdings/);
     await retranslate(1);await page.locator('[data-action="confirm-screen-translation"]').click();await waitCandidate();
-    await page.locator('[data-action="terms"]').click();await page.locator('[data-term-target]').first().fill('Shenghua International');await page.locator('[data-action="save-terms"]').click();
+    await page.locator('.editorApp [data-action="terms"]').click();await page.locator('[data-term-target]').first().fill('Shenghua International');await page.locator('[data-action="save-terms"]').click();
     assert.equal(await page.locator('[data-action="adopt-translation-candidate"]').count(),0);assert.equal(await page.locator('#translation-instruction').count(),1);
     await page.locator('[data-action="confirm-screen-translation"]').click();await waitCandidate();assert.equal(await page.locator('.candidate-panel-text.target').innerText(),'Shenghua International');assert.equal((await request()).termsVersion,3);
     await page.locator('[data-action="dismiss-candidate"]').first().click();

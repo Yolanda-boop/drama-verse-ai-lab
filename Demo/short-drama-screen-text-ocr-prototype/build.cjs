@@ -24,6 +24,7 @@ const escapeScript = value => value.replace(/<\/script/gi, '<\\/script');
 let html = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8')
   .replace('/* REAL_EDITOR_CSS */', () => source)
   .replace('/* PROTOTYPE_CSS */', () => fs.readFileSync(path.join(root, 'src/style.css'), 'utf8'))
+  .replace('/* EPISODE_CSS */', () => fs.readFileSync(path.join(root, 'src/episodes.css'), 'utf8'))
   .replace('/* ICONS */', () => {
     const iconPath = path.join(runtime, 'lucide/dist/umd/lucide.min.js');
     if (fs.existsSync(iconPath)) return escapeScript(fs.readFileSync(iconPath, 'utf8'));
@@ -36,7 +37,7 @@ let html = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8')
     }
     throw new Error('未找到 lucide 图标运行时，请提供依赖或保留旧版 index.html。');
   })
-  .replace('/* APP */', () => escapeScript(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8')))
+  .replace('/* APP */', () => escapeScript(fs.readFileSync(path.join(root, 'src/app.js'), 'utf8').replace('/* EPISODES */', () => fs.readFileSync(path.join(root, 'src/episodes.js'), 'utf8'))))
   .replace('__LOGO__', () => 'data:image/png;base64,' + fs.readFileSync(path.join(repo, 'src/assets/logo.png')).toString('base64'))
   .replace(/__C_(\w+)__/g, (_, name) => {
     if (!classes[name]) throw new Error('真实样式不存在：' + name);
