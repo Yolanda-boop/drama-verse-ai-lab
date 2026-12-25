@@ -2,11 +2,12 @@
 
 直接用 Chrome 或 Edge 打开本目录下的 `index.html` 即可。HTML 内嵌样式、图标、脚本与 Logo，可离线运行，不需要启动前端工程。
 
-原型于 2026-11-27 开始创建，按 2026-12-03 最新需求完成调整并验证。全部文件位于新建的独立目录；没有修改或覆盖工作区的其他原型，也没有修改真实前端项目。
+原型于 2026-11-27 开始创建，按当前需求持续调整并验证。全部文件位于新建的独立目录；没有修改或覆盖工作区的其他原型，也没有修改真实前端项目。
 
 ## 体验路径
 
-0. 点击顶部演示导航「集列表」，体验所选集底部浮动栏和单集右侧操作列的「重新翻译」；也可打开 `index.html#episodes` 直接进入集列表。默认仍从编辑器开始。资产提取、翻译和配音编辑器左上角「返回」均跳转到集列表，停止播放 / 框选，保留已编辑内容及列表勾选。
+0. 资产提取编辑器左上角「返回」进入「字幕提取任务」集列表；翻译和配音编辑器返回「翻译任务」集列表。也可通过顶部「集列表」及列表内的任务分页切换，或打开 `index.html#extract-episodes` / `index.html#episodes` 直达。返回停止播放 / 框选，保留已编辑内容及各列表的独立勾选。提取列表还原真实前端的「原文来源」、提取完成 / 提取已校对快捷筛选，以及行内和底部「重新提取」入口。
+   两类列表均支持底部批量和单集行内操作。重新提取 / 重新翻译弹窗中，「字幕」「画面字」独立勾选、每次打开默认全选，至少选一项；可仅处理字幕、仅处理画面字，或同时处理。未勾选内容及未选集保留。
 1. 顶部演示栏切换「资产提取」，点击「重新提取」体验当前集重新识别；确认后画面字 Tab 和画面字轨进入局部 Loading，字幕 Tab 仍可正常查看和编辑。
 2. 不单独建立「需关注」板块，也不要求逐条点击确认原文或通过审校；记录行不展示「定位 xx%」「OCR xx%」等置信度字样。
 3. 点击「创建翻译任务」，画面字默认自动纳入翻译。已有人工译文默认保留，可选择覆盖。
@@ -68,9 +69,15 @@
 
 ## 演示边界
 
-集列表与画面字编辑器共用本原型数据。两个重新翻译入口复用同一确认弹窗，「同时重新翻译画面字」默认勾选；取消勾选仅重翻字幕，保留当前画面字译文；勾选后覆盖目标集的画面字译文（包含人工修改），使用提交时最新 AI 术语映射，跳过空原文。没有有效画面字时该项禁用。取消或 Esc 不提交；每次重新打开恢复默认勾选。只操作点选单集或批量选中的集，配音阶段集重翻完成后回到翻译完成。运行状态在当前会话模拟，完成结果保存至本原型 localStorage；字幕重翻使用预置译文，画面字结果可进入编辑器对照。
+集列表与画面字编辑器共用本原型数据。重新提取和重新翻译的单集、批量入口复用内容分流弹窗，「字幕」「画面字」独立勾选、默认全选。两项都取消时确认不可用；取消或 Esc 不提交，再次打开恢复默认全选。只操作点选单集或批量选中的集，运行中禁止对同一集重复操作，即使切换任务列表也保持限制。
 
-新增界面参考真实 `src/pages/episodes/index.tsx`、`index.styles.ts`、`components/CreateEpisodeColumns.styles.ts`、`FloatingActionBar.tsx` / `FloatingActionBar.styles.ts`。集列表结构与样式维护于 `src/episodes.css`，交互维护于 `src/episodes.js`，由 `build.cjs` 嵌入同一 HTML；不修改其他原型或真实业务工程。专项验证命令为 `node verify-episode-retranslation.cjs`，报告为 `verification-episode-retranslation.json`。
+重新提取字幕会覆盖目标集原文与时间轴；重新提取画面字会覆盖目标集当前画面字原文、区域、出现时间及译文，含人工修改内容，生成新的识别结果和空译文。弹窗随勾选展示对应覆盖提醒，未选内容保持不变。提取任务完成后进入「提取完成」，可从列表进入提取编辑器检查。
+
+重新翻译字幕会覆盖目标集字幕译文；重新翻译画面字会覆盖有效画面字译文，使用提交时最新 AI 术语映射、跳过空原文。仅选画面字但目标集没有有效原文时确认不可用；默认双选仍可处理字幕。仅重翻画面字保留字幕原文、译文、时间轴及原任务阶段；重翻字幕时配音阶段集回到翻译完成。完成前如人工修改原文或译文，过期翻译结果不会覆盖新修改。
+
+运行状态在当前会话模拟，完成结果保存至本原型 localStorage；字幕重翻使用预置译文，画面字结果可进入编辑器对照。
+
+新增界面参考真实 `src/pages/episodes/index.tsx`、`index.styles.ts`、`components/CreateEpisodeColumns.tsx` / `.styles.ts`、`FloatingActionBar.tsx` / `.styles.ts`、`QuickFilterBar.tsx`、`hooks/useEpisodesData.ts`，还原提取任务来源、状态筛选、行内编辑及底部操作。集列表结构与样式维护于 `src/episodes.css`，交互维护于 `src/episodes.js`，由 `build.cjs` 嵌入同一 HTML；不修改其他原型或真实业务工程。专项验证命令为 `node verify-episode-retranslation.cjs`、`node verify-episode-content-scope.cjs`，报告分别为 `verification-episode-retranslation.json`、`verification-episode-content-scope.json`。
 
 视频区为内嵌 SVG 场景示例，播放控制驱动时间与选中记录，不播放真实媒体。OCR、翻译和资产提取使用预置结果与状态模拟，不会调用线上服务；自定义未预置原文将返回带 `[Demo]` 的占位译文，供继续人工编辑。原型不执行真实 TTS、画面擦字、替换上屏、跨帧文字跟踪或权限管理。
 
@@ -106,6 +113,8 @@
 node build.cjs
 node verify.cjs
 node verify-screen-text-enhancements.cjs
+node verify-episode-retranslation.cjs
+node verify-episode-content-scope.cjs
 ```
 
 `build.cjs` 和 `verify.cjs` 中保留了本机前端项目与工具运行时路径，迁移机器时需调整；已生成的 HTML 不依赖这些路径。

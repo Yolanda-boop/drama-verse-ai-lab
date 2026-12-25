@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "checks": [
+    "提取编辑器返回字幕提取任务集列表，编辑入口返回提取阶段",
+    "提取与翻译列表状态、选择分别管理",
+    "四个重新提取 / 翻译入口默认双选、至少一项、取消 / Esc 无提交",
+    "六种内容分支实际执行，未选内容与未选集保持不变",
+    "仅重翻画面字保留字幕及配音阶段",
+    "提交读取最新术语、跳过空画面字原文",
+    "提取完成后字幕资产与时间轴更新，提取编辑器隐藏译文",
+    "切换任务列表仍阻止运行中重复提交",
+    "1440 / 1000 / 390 宽度列表和弹窗无页面横向溢出"
+  ],
+  "cases": [
+    {
+      "operation": "extract",
+      "scope": "subtitles",
+      "entry": "single",
+      "episodeIds": [
+        3
+      ]
+    },
+    {
+      "operation": "extract",
+      "scope": "screenText",
+      "entry": "single",
+      "episodeIds": [
+        3
+      ]
+    },
+    {
+      "operation": "extract",
+      "scope": "both",
+      "entry": "batch",
+      "episodeIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "operation": "translate",
+      "scope": "subtitles",
+      "entry": "single",
+      "episodeIds": [
+        3
+      ]
+    },
+    {
+      "operation": "translate",
+      "scope": "screenText",
+      "entry": "single",
+      "episodeIds": [
+        3
+      ]
+    },
+    {
+      "operation": "translate",
+      "scope": "both",
+      "entry": "batch",
+      "episodeIds": [
+        1,
+        2
+      ]
+    }
+  ],
+  "errors": []
+}
